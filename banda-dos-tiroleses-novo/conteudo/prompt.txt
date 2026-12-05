@@ -1,0 +1,136 @@
+PROMPT — NOVO SITE DA BANDA DOS TIROLESES (Musikkapelle Dreizehnlinden · Treze Tílias/SC · desde 1933)
+O site antigo (Wix, bandadostiroleses.com) saiu do ar. Recuperar TODO o conteúdo e refazer com visual novo.
+
+==================================================================
+0. SKILLS
+==================================================================
+Taste (design-taste-frontend), frontend-design, ui-ux-pro-max, Impeccable (audit/adapt/polish/doctor),
+mobile-native, apple-design, motion (motion.dev) + motion-reviewer, animate, choreograph,
+animation-performance, Emil Kowalski (emil-design-eng, improve-animations), ui-design-review,
+design-skills (ux-writing, interaction-design, accessibility-audit, design-critique),
+web-design-guidelines, break-ui. Plugins MCP: 21st (principal) e MotionSites.
+
+==================================================================
+1. PROJETO + CONTEÚDO
+==================================================================
+- Repositório novo: banda-dos-tiroleses. Vite + React + TS + Tailwind + motion (motion.dev).
+  Deploy Vercel. Trabalhar na branch "site-novo"; main só depois de eu aprovar.
+- Conteúdo: arquivo anexo banda-tiroleses-conteudo-site-antigo.md → copiar para
+  /conteudo/site-antigo.md e usar como fonte única dos textos. NÃO inventar fatos, datas,
+  nomes ou números que não estejam lá. O que estiver marcado "confirmar" vira placeholder
+  visível só em modo dev e entra na lista de pendências do relatório.
+- Dados em arquivos editáveis: src/data/{maestros,historia,musicos,agenda,galerias,apoiadores,contato}.ts
+  (a banda vai pedir mudanças — músico novo, evento novo — tem que ser fácil).
+- Mídia: as FOTOS e VÍDEOS NOVOS que eu vou colocar em /assets-originais (não versionar no git;
+  .gitignore). Gerar versões otimizadas em /public/media: fotos webp + avif (srcset 640/1280/1920),
+  vídeos H.264 (-preset veryfast -crf 26, sem áudio para os de fundo) + poster webp.
+  Logo antigo e fotos históricas (cartões-postais 1978/1983, maestros): tentar recuperar do
+  Web Archive (web.archive.org/web/2024*/bandadostiroleses.com/*). Se o ambiente não acessar,
+  PARE e me peça os arquivos.
+
+==================================================================
+2. REFERÊNCIAS — COPIAR NA ÍNTEGRA ANTES DE CODAR
+==================================================================
+Salvar em /referencias SEM resumir (21st: get_component; se der limite diário, me avise qual faltou):
+- 21st 1932  "Scroll media expansion hero" (arunachalam)  → HERO
+- 21st 19257 "Text Reveal (Mask)" (soralabs)               → títulos de seção
+- 21st 28273 "Growth Story Timeline" (shadcnspace)         → HISTÓRIA
+- 21st 28276 "Interactive Timeline" (shadcnspace)          → MAESTROS
+- 21st 28548 "Team Grid" (SmoothUI)                        → MÚSICOS
+- 21st 25353 "Calendar With Event List" (shadcnspace)      → AGENDA
+- 21st 47219 "Image Gallery" (karaui: masonry + filtros + lightbox) → GALERIA
+- MotionSites: search_prompts "music record wall" e "album flow" (grátis) → só olhar a seção de
+  vídeos; se encaixar na galeria de vídeos, get_prompt e salvar; se não, ignorar e me dizer.
+Implementar mantendo ESTRUTURA e COMPORTAMENTO (timings, eases, offsets) das referências,
+com os tokens visuais da Banda (seção 3). Não importar o visual delas.
+
+==================================================================
+3. IDENTIDADE VISUAL
+==================================================================
+Vem do traje e do brasão da banda:
+  --tirol-red  #B5121B (casaco vermelho / águia do Tirol)   --cream #F6F0E4 (fundo)
+  --ink        #1C1714 (chapéu preto / texto)                --blue  #2D4A86 (saia azul)
+  --gold       #C9A227 (lira do brasão) — só detalhes finos   --white #FFFFFF
+  Modo de fundo: creme claro predominante; seções de destaque em vermelho e em tinta escura.
+Tipografia (fontshare.com, licença ITF FFL, self-hosted): títulos "Gambetta" (serifa clássica)
+ou "Zodiak" — testar as duas e me mostrar; texto "Satoshi". Números grandes (anos) na serifa.
+Detalhe tirolês: faixa fina com padrão geométrico (losangos vermelho/branco, como na bandeira
+do Tirol) usada como divisor de seção — SVG leve, sem exagero.
+Logo: brasão original (recuperado) no header; versão monocromática no rodapé.
+Tom: festivo, histórico e acolhedor. Fotos grandes, muito respiro.
+
+==================================================================
+4. ESTRUTURA (one-page + páginas internas)
+==================================================================
+Header fixo: logo · História · Maestros · Músicos · Agenda · Galeria · Apoie · Contato
+ + seletor PT | DE (deixar i18n pronto; DE pode ficar para depois — só PT agora).
+
+HOME
+H1 HERO (21st 1932): vídeo da banda desfilando/tocando começa num quadro no centro com o título
+   "Banda dos Tiroleses" em cima e "Musikkapelle Dreizehnlinden · desde 1933" embaixo; ao rolar
+   o vídeo expande até tela cheia e os textos se afastam. Depois, linha curta:
+   "Há mais de 90 anos levando a música do Tirol para Treze Tílias."
+H2 MANIFESTO (19257): o parágrafo "Fundada em 1933..." revelado linha a linha + 3 números
+   grandes: 1933 (fundação) · 6 maestros · mais de 90 anos sem parar.
+H3 HISTÓRIA resumida (28273): linha do tempo vertical que se preenche com o scroll, cards
+   alternados com fotos: 1933 navio Principessa Maria + ensaios a bordo · 1ª apresentação na
+   Ilha das Flores · 13/10/1933 chegada a Treze Tílias · 1938–1981 "Goval" e +250 crianças ·
+   1980 Medalha Carlos Gomes · 1999 Adi Rinner · 2012 aulas de música · 2013 turnê "Z'ruck zu
+   die Wurz'ln" no Tirol · 2016 Jubiläumskonzert · 2023 maestro Roberto Luiz da Maia.
+   Botão "Ler a história completa" → página /historia com o texto integral + cidades onde tocou
+   (mapa simples SC/PR/RS + outros estados, lista acessível).
+H4 MAESTROS (28276): seletor de anos 1933 · 1935 · 1938 · 1981 · 2016 · 2023 → foto, nome,
+   período e 1–2 frases (só do conteúdo). Destaque "Maestro de Honra" Bernardo Moser e
+   "Regente de Honra" Adi Rinner.
+H5 MÚSICOS (28548): abas por naipe (Clarinetes, Flügelhörner, Trompetes, Trompas, Bombardinos,
+   Trombones, Tubas, Percussão, Saxofone, Flauta, Marketenderinnen) + Diretoria. Cartão: foto
+   (ou monograma com iniciais se não houver), nome, "membro desde". Lista ATUAL vem da banda —
+   usar a antiga só como placeholder de dev, nunca publicar sem confirmação.
+H6 AGENDA (25353): próximos eventos (Tirolerfest, Expotílias, Natal, Semana da Escultura,
+   Jahreskonzert, Maiblasen, Maibaum, Sommerkonzert). Data, local, botão "Adicionar ao
+   calendário" (.ics). Sem eventos futuros cadastrados → mostrar "Eventos tradicionais do ano"
+   sem datas. Datas reais: pendência.
+H7 GALERIA (47219): filtros por álbum (Tirolerfest, Sommerkonzert, Maibaum, Maiblasen,
+   Jahreskonzert, Kirchenkonzert, Viagem à Áustria 2013, Natal, Novas fotos) + aba Vídeos.
+   Lightbox com teclado e swipe. Créditos de foto quando houver (ex.: Ruy Luiz Machado).
+H8 APOIE A BANDA: texto do site antigo sobre colaboradores (instrumentos, aulas, trajes, sala de
+   ensaios) + faixa de logos/nomes dos apoiadores em marquee lento + bloco "Faça uma doação"
+   com PIX (placeholder — confirmar) + "Seja um apoiador" (e-mail/WhatsApp).
+H9 PÁGINAS DE INTERESSE: 4 cartões (Banda dos Prefeitos, Associação de Bandas do Tirol,
+   Treze Tílias, Centro Cultural Dona Leopoldina) abrindo em nova aba.
+H10 CONTATO + RODAPÉ: endereço (anexo à SOCAP), e-mail, telefone/WhatsApp, Instagram, Facebook,
+   mapa (iframe leve com lazy load), "Quer contratar a banda para seu evento?" → WhatsApp com
+   mensagem pronta. Livro de Visitas antigo: substituir por "Deixe seu recado" (mailto/WhatsApp),
+   sem backend.
+
+==================================================================
+5. MOTION (o site não pode ser "seco")
+==================================================================
+- Lenis (smooth scroll) desligado em prefers-reduced-motion.
+- Títulos com Text Reveal (19257); fotos entram com clip-path de baixo para cima + leve scale.
+- Divisor tirolês "desenha" da esquerda para a direita ao entrar na tela.
+- Números do manifesto contam (1933 rola dos dígitos).
+- Galeria: hover zoom suave; lightbox cresce do tile clicado.
+- Só transform/opacity/clip-path. 60 fps no celular. Rodar motion-reviewer.
+
+==================================================================
+6. MOBILE, PERFORMANCE, SEO, ACESSIBILIDADE
+==================================================================
+- Testar 320, 360, 390, 430, 768, 1024, 1440, 1920. Hero mobile: vídeo vertical se houver,
+  senão crop central. safe-area, alvos ≥ 44 px.
+- Lighthouse mobile ≥ 90 nas 4 categorias. Vídeo do hero ≤ 4 MB, preload metadata, poster.
+- SEO: title "Banda dos Tiroleses · Musikkapelle Dreizehnlinden · Treze Tílias/SC",
+  description, Open Graph com foto da banda, JSON-LD MusicGroup (foundingDate 1933, location
+  Treze Tílias) + Organization. lang pt-BR. sitemap.xml e robots.txt.
+- Domínio: preparar para bandadostiroleses.com (a banda/eu decidimos depois se reativa).
+- Alt text descritivo em todas as fotos históricas.
+
+==================================================================
+7. ENTREGA
+==================================================================
+- Commits por seção na branch site-novo, deploy preview Vercel.
+- Me mandar: link, prints desktop 1440 e mobile 390 de todas as seções, vídeo 15 s rolando a
+  home, Lighthouse, lista de referências usadas (url 21st/MotionSites) e a LISTA DE PENDÊNCIAS
+  para a banda (músicos atuais, diretoria atual, agenda com datas, PIX/doação, contato atual,
+  apoiadores atuais, fotos dos maestros, detalhes de 2023 em diante).
+- NÃO fazer merge na main.
